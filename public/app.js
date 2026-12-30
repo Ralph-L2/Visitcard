@@ -16,11 +16,30 @@
     $('service-list').append(card);
   });
   const video = $('video');
+
+  video.style.cursor = 'pointer';
+
+  video.addEventListener('click', () => {
+    if (video.paused) {
+      video.muted = false;
+      video.play().catch(console.error);
+    } else {
+      video.pause();
+    }
+  });
+
+
   if (c.video) {
     video.src = c.video;
+    video.muted = true;
+    // video.autoplay = true;
+    video.controls = false;
+    video.playsInline = true;
+    video.loop = true;
+    video.play().catch(() => { });
     video.hidden = false;
     $('portrait').hidden = true;
-    $('play').textContent = '▶ Voir ma présentation';
+    $('play').textContent = '▶ Activer le son';
     $('audio-note').textContent = 'Présentation vidéo.';
     video.addEventListener('error', () => {
       video.hidden = true;
@@ -34,6 +53,10 @@
   function reset() { $('stop').hidden = true; }
   $('play').addEventListener('click', () => {
     if (c.video) {
+      video.muted = false;
+      video.currentTime = 0;
+      video.style.cursor = 'pointer';
+      $('play').textContent = '▶ relancer la vidéo';
       video.play().catch(() => { $('audio-note').textContent = 'Utilisez les commandes de la vidéo pour la lire.'; });
       return;
     }
