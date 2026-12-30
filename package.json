@@ -1,0 +1,10 @@
+{
+  "name": "ralph-laurent-carte",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node serve.cjs"
+  },
+  "engines": { "node": ">=20" }
+}
