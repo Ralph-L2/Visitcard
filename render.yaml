@@ -1,6 +1,15 @@
-services:
-  - type: web
-    name: ralph-laurent-carte
-    runtime: static
-    buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
+# Exported from Render on 2026-12-30T19:47:40Z
+version: "1"
+projects:
+- name: carte_holograme
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: carte-ralph-laurent
+      runtime: static
+      repo: https://github.com/Ralph-L2/Visitcard
+      branch: master
+      buildCommand: npm ci && npm run build
+      staticPublishPath: dist
+      autoDeployTrigger: commit
