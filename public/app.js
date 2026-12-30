@@ -17,6 +17,26 @@
   });
   const video = $('video');
 
+  const mobileSound = $('mobile-sound');
+
+if (c.video) {
+  document.body.classList.add('has-video');
+
+  mobileSound.addEventListener('click', () => {
+    video.muted = false;
+    video.currentTime = 0;
+
+    video.play().then(() => {
+      mobileSound.hidden = true;
+      $('play').hidden = true;
+    }).catch(console.error);
+  });
+
+  video.addEventListener('volumechange', () => {
+    mobileSound.hidden = !video.muted;
+  });
+}
+
   video.style.cursor = 'pointer';
 
   video.addEventListener('click', () => {

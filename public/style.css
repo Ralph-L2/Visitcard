@@ -472,7 +472,7 @@ input:focus-visible {
 
 .platform {
     position: absolute;
-    bottom: 3%;
+    bottom: 5%;
     left: 50%;
     transform: translateX(-50%);
     width: 65%;
@@ -490,3 +490,35 @@ input:focus-visible {
     bottom: 0.5%;
     z-index: 3;
 }
+
+#mobile-sound {
+    display: none;
+  }
+  
+  @media (max-width: 720px) {
+    .has-video #play {
+      display: none;
+    }
+  
+    .stage {
+      position: relative;
+    }
+  
+    #mobile-sound:not([hidden]) {
+      display: block;
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+  
+      background: #65e7ff;
+      color: #07121f;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 18px;
+      font-weight: bold;
+      white-space: nowrap;
+      box-shadow: 0 0 15px #65e7ff88;
+    }
+  }
