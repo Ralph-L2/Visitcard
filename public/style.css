@@ -522,3 +522,37 @@ input:focus-visible {
       box-shadow: 0 0 15px #65e7ff88;
     }
   }
+/* Publicité vidéo */
+.advert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 350px);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  border-top: 1px solid var(--line, #244158);
+  padding: 36px 0;
+}
+.advert-copy h2 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.1; margin: 12px 0; }
+.advert-copy p { color: var(--muted, #a9bfd1); max-width: 38rem; margin: 0 0 22px; }
+.advert-media {
+  padding: 10px;
+  background: linear-gradient(145deg, #153b53, #091725);
+  border: 1px solid #28516a;
+  border-radius: 20px;
+  box-shadow: 0 0 28px #32d9ff22;
+}
+.advert-media video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #07121f;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.advert-play { width: 100%; margin-top: 10px; }
+.advert-media .note:empty { display: none; }
+.advert a:focus-visible, .advert button:focus-visible { outline: 3px solid #65e7ff; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .advert { grid-template-columns: 1fr; gap: 18px; padding: 26px 0; }
+  .advert-media { width: 100%; max-width: 380px; justify-self: center; }
+}

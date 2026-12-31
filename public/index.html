@@ -1,45 +1,40 @@
 <!doctype html>
 <html lang="fr">
-
 <head>
-  <link rel="icon" type="image/png" href="icon-192.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07121f">
-  <meta name="description" content="Carte de visite de Ralph Laurent, ingénieur informatique.">
+  <meta name="description" content="Découvrez les services informatiques de Ralph Laurent en programmation, bases de données et intelligence artificielle.">
   <title>Ralph LAURENT | Carte professionnelle</title>
+  <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="config.js"></script>
-  <script defer src="qrcode.js"></script>
   <script defer src="app.js"></script>
 </head>
-
 <body>
   <main class="page">
     <header class="top">
-      <div class="brand"><span class="monogram">RL</span><span>Ralph LAURENT</span></div><span
-        class="status"><i></i> Profil numérique</span>
+      <div class="brand"><span class="monogram">RL</span><span>Ralph LAURENT</span></div>
+      <span class="status"><i></i> Profil numérique</span>
     </header>
     <section class="hero">
       <div class="intro">
         <div class="eyebrow">PRÉSENTATION PERSONNELLE</div>
         <h1 id="name">Ralph LAURENT</h1>
         <p class="job" id="title">Ingénieur informatique</p>
-        <p class="lead">Des solutions numériques pour vos projets, de la programmation à l’intelligence artificielle.
-        </p>
+        <p class="lead">Des solutions numériques pour vos projets, de la programmation à l’intelligence artificielle.</p>
         <div class="actions">
-          <button class="primary" id="play" type="button">▶ Écouter ma présentation</button>
+          <button class="primary" id="play" type="button">🔊 Activer le son</button>
           <button class="secondary" id="stop" type="button" hidden>■ Arrêter</button>
         </div>
-        <p class="note" id="audio-note" aria-live="polite">Présentation vocale de synthèse en français.</p>
+        <p class="note" id="audio-note" aria-live="polite">Présentation vidéo.</p>
       </div>
-      <div class="stage" aria-label="Portrait de Ralph Laurent avec effet holographique">
-        <button id="mobile-sound" type="button">
-          🔊 Activer le son
-        </button>
+      <div class="stage" aria-label="Présentation holographique de Ralph Laurent">
+        <button id="mobile-sound" type="button">🔊 Activer le son</button>
         <div class="halo"></div>
-        <div class="figure"><img id="portrait" src="portrait.jpg" alt="Portrait de Ralph Laurent">
-          <video id="video" playsinline preload="auto" hidden></video>
+        <div class="figure">
+          <img id="portrait" src="portrait.jpg" alt="Portrait de Ralph Laurent">
+          <video id="video" playsinline preload="auto" hidden aria-label="Présentation de Ralph Laurent"></video>
         </div>
         <div class="scan"></div>
         <div class="platform"></div>
@@ -51,32 +46,25 @@
       <h2>Mes services</h2>
       <div class="service-grid" id="service-list"></div>
     </section>
-    <section class="contact">
-      <div>
-        <div class="eyebrow">CONTACT</div>
-        <h2>Parlons de votre projet</h2>
+    <section class="advert" aria-labelledby="advert-title">
+      <div class="advert-copy">
+        <div class="eyebrow">DÉCOUVREZ MES SOLUTIONS</div>
+        <h2 id="advert-title">Donnez vie à votre projet numérique</h2>
+        <p>Une idée à développer ? Découvrez comment je peux vous accompagner en programmation, en bases de données et en intelligence artificielle.</p>
+        <a class="primary" id="advert-contact">💬 Discuter de mon projet sur WhatsApp</a>
       </div>
-      <div class="contact-actions"><a class="primary" id="whatsapp">WhatsApp</a><a class="secondary"
-          id="phone">Appeler</a></div>
+      <div class="advert-media">
+        <video id="advert-video" playsinline preload="none" poster="publicite-poster.jpg" aria-label="Publicité des services de Ralph Laurent">
+          <source src="hf-compatible.mp4" type="video/mp4">
+        </video>
+        <button class="primary advert-play" id="advert-play" type="button" aria-controls="advert-video" aria-pressed="false">▶ Voir la publicité</button>
+        <p class="note" id="advert-note" aria-live="polite"></p>
+      </div>
     </section>
-    <!-- <section class="share"><div>
-      <div class="eyebrow">PARTAGER</div><h2>Carte avec QR code</h2>
-      <p>Le code ouvre cette page à l’adresse indiquée. Vérifiez l’adresse publique avant impression.</p>
-      <label for="url">Adresse du site</label><input id="url" type="url" placeholder="https://votre-site.onrender.com/">
-      <div class="actions"><button class="secondary" id="generate">Actualiser le QR</button><button class="secondary" id="download">Télécharger le QR</button><button class="secondary" id="print">Imprimer la carte</button></div>
-      <p class="note" id="qr-note" aria-live="polite"></p>
-    </div><div class="qr-wrap" id="qr"></div></section> -->
+    <section class="contact">
+      <div><div class="eyebrow">CONTACT</div><h2>Parlons de votre projet</h2></div>
+      <div class="contact-actions"><a class="primary" id="whatsapp">WhatsApp</a><a class="secondary" id="phone">Appeler</a></div>
+    </section>
   </main>
-  <section class="print-card">
-    <div>
-      <div class="print-brand">RL</div>
-      <h1 id="print-name">Ralph LAURENT</h1>
-      <p id="print-title">Ingénieur informatique</p>
-      <p id="print-services"></p>
-      <p id="print-contact"></p>
-    </div>
-    <div id="print-qr"></div>
-  </section>
 </body>
-
 </html>

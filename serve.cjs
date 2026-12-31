@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve('dist');
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.mp4':'video/mp4','.svg':'image/svg+xml'};
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.mp4':'video/mp4','.webm':'video/webm','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 http.createServer((req,res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname); }
@@ -15,3 +15,4 @@ http.createServer((req,res) => {
     fs.createReadStream(file).pipe(res);
   });
 }).listen(process.env.PORT || 3000, () => console.log('Ouvrir http://localhost:' + (process.env.PORT || 3000)));
+

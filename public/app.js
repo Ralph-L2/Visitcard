@@ -1,153 +1,89 @@
 (() => {
   const c = window.CARD_CONFIG;
   const $ = id => document.getElementById(id);
-  $('name').textContent = $('print-name').textContent = c.name;
-  $('title').textContent = $('print-title').textContent = c.title;
-  $('whatsapp').href = 'https://wa.me/' + c.whatsapp.replace(/\D/g, '');
-  $('phone').href = 'tel:' + c.phone;
-  $('print-contact').textContent = 'WhatsApp +' + c.whatsapp;
-  $('print-services').textContent = c.services.join(' · ');
+  $('name').textContent = c.name;
+  $('title').textContent = c.title;
+  const whatsapp = 'https://wa.me/' + c.whatsapp.replace(/\D/g, '');
+  $('whatsapp').href = whatsapp;
+  $('phone').href = 'tel:' + c.phone.replace(/\s/g, '');
+  $('advert-contact').href = whatsapp + '?text=' + encodeURIComponent('Bonjour Ralph, je souhaite discuter de mon projet numérique.');
   c.services.forEach((service, i) => {
     const card = document.createElement('div');
     card.className = 'service';
-    const n = document.createElement('span');
-    n.textContent = '0' + (i + 1);
-    card.append(n, document.createTextNode(service));
+    const number = document.createElement('span');
+    number.textContent = String(i + 1).padStart(2, '0');
+    card.append(number, document.createTextNode(service));
     $('service-list').append(card);
   });
-  const video = $('video');
 
+  const hero = $('video');
+  const ad = $('advert-video');
   const mobileSound = $('mobile-sound');
-
-if (c.video) {
-  document.body.classList.add('has-video');
-
-  mobileSound.addEventListener('click', () => {
-    video.muted = false;
-    video.currentTime = 0;
-
-    video.play().then(() => {
-      mobileSound.hidden = true;
-      $('play').hidden = true;
-    }).catch(console.error);
-  });
-
-  video.addEventListener('volumechange', () => {
-    mobileSound.hidden = !video.muted;
-  });
-}
-
-  video.style.cursor = 'pointer';
-
-  video.addEventListener('click', () => {
-    if (video.paused) {
-      video.muted = false;
-      video.play().catch(console.error);
-    } else {
-      video.pause();
-    }
-  });
-
-
-  if (c.video) {
-    video.src = c.video;
-    video.muted = true;
-    // video.autoplay = true;
-    video.controls = false;
-    video.playsInline = true;
-    video.loop = true;
-    video.play().catch(() => { });
-    video.hidden = false;
-    $('portrait').hidden = true;
-    $('play').textContent = '▶ Activer le son';
-    $('audio-note').textContent = 'Présentation vidéo.';
-    video.addEventListener('error', () => {
-      video.hidden = true;
-      $('portrait').hidden = false;
-      $('play').textContent = '▶ Écouter ma présentation';
-      $('audio-note').textContent = 'Vidéo indisponible. Présentation vocale de synthèse.';
-      c.video = '';
+  const play = $('play');
+  const adPlay = $('advert-play');
+  function syncSound() {
+    mobileSound.hidden = !hero.muted || !c.video;
+    play.hidden = !hero.muted || !c.video;
+  }
+  function enableSound() {
+    ad.pause();
+    hero.muted = false;
+    hero.currentTime = 0;
+    hero.play().then(syncSound).catch(() => {
+      $('audio-note').textContent = 'Appuyez sur la vidéo pour relancer la présentation.';
     });
   }
-  let utterance;
-  function reset() { $('stop').hidden = true; }
-  $('play').addEventListener('click', () => {
-    if (c.video) {
-      video.muted = false;
-      video.currentTime = 0;
-      video.style.cursor = 'pointer';
-      $('play').textContent = '▶ relancer la vidéo';
-      video.play().catch(() => { $('audio-note').textContent = 'Utilisez les commandes de la vidéo pour la lire.'; });
-      return;
-    }
-    if (!('speechSynthesis' in window)) {
-      $('audio-note').textContent = c.speech;
-      return;
-    }
-    speechSynthesis.cancel();
-    utterance = new SpeechSynthesisUtterance(c.speech);
-    utterance.lang = 'fr-FR';
-    const voice = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('fr'));
-    if (voice) utterance.voice = voice;
-    utterance.onend = reset;
-    utterance.onerror = () => { reset(); $('audio-note').textContent = c.speech; };
-    $('stop').hidden = false;
-    speechSynthesis.speak(utterance);
-  });
-  $('stop').addEventListener('click', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); reset(); });
-  function publicUrl(value) {
-    try {
-      const u = new URL(value);
-      if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password) return null;
-      if (/^(localhost|127\.|0\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(u.hostname)) return null;
-      return u.href;
-    } catch { return null; }
+  if (c.video) {
+    document.body.classList.add('has-video');
+    hero.muted = true;
+    hero.playsInline = true;
+    hero.loop = true;
+    hero.controls = false;
+    hero.src = c.video;
+    hero.hidden = false;
+    $('portrait').hidden = true;
+    hero.play().catch(() => { $('audio-note').textContent = 'Appuyez sur Activer le son pour démarrer.'; });
+    hero.addEventListener('volumechange', syncSound);
+    mobileSound.addEventListener('click', enableSound);
+    play.addEventListener('click', enableSound);
+    hero.addEventListener('click', () => {
+      if (hero.paused) { ad.pause(); hero.play().catch(console.error); }
+      else hero.pause();
+    });
+    hero.addEventListener('play', () => ad.pause());
+    hero.addEventListener('error', () => {
+      c.video = '';
+      hero.hidden = true;
+      $('portrait').hidden = false;
+      mobileSound.hidden = true;
+      play.hidden = true;
+      $('audio-note').textContent = 'La vidéo de présentation est indisponible.';
+    });
+    syncSound();
+  } else {
+    mobileSound.hidden = true;
+    play.hidden = true;
   }
-  function makeQr(value) {
-    const qr = qrcode(0, 'M');
-    qr.addData(value);
-    qr.make();
-    const n = qr.getModuleCount(), margin = 4;
-    let path = '';
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      if (qr.isDark(y, x)) path += 'M' + (x + margin) + ' ' + (y + margin) + 'h1v1h-1z';
-    }
-    const size = n + margin * 2;
-    return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code de la carte" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="' + path + '" fill="black"/></svg>';
+
+  function syncAd() {
+    const playing = !ad.paused && !ad.ended;
+    adPlay.textContent = playing ? 'Ⅱ Mettre en pause' : ad.ended ? '↻ Revoir la publicité' : ad.currentTime > 0 ? '▶ Reprendre la publicité' : '▶ Voir la publicité';
+    adPlay.setAttribute('aria-pressed', String(playing));
   }
-  let ready = false;
-  function generate() {
-    const url = publicUrl($('url').value.trim());
-    ready = false;
-    $('qr').innerHTML = $('print-qr').innerHTML = '';
-    if (!url) {
-      $('qr-note').textContent = 'Saisissez l’adresse publique du site après sa mise en ligne.';
-      return;
-    }
-    try {
-      const svg = makeQr(url);
-      $('qr').innerHTML = $('print-qr').innerHTML = svg;
-      $('qr-note').textContent = 'QR prêt. Testez-le avec un téléphone avant impression.';
-      ready = true;
-    } catch { $('qr-note').textContent = 'Adresse trop longue pour le QR code.'; }
+  function toggleAd() {
+    if (!ad.paused) { ad.pause(); return; }
+    if (ad.ended) ad.currentTime = 0;
+    hero.pause();
+    ad.muted = false;
+    ad.play().catch(() => { $('advert-note').textContent = 'La publicité ne peut pas être lue pour le moment.'; });
   }
-  $('url').value = location.protocol.startsWith('http') ? location.href.split(/[?#]/)[0] : '';
-  generate();
-  $('url').addEventListener('input', () => { ready = false; $('qr-note').textContent = 'Actualisez le QR après modification.'; });
-  $('generate').addEventListener('click', generate);
-  $('download').addEventListener('click', () => {
-    if (!ready) generate();
-    if (!ready) return;
-    const blob = new Blob([$('qr').innerHTML], { type: 'image/svg+xml' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'ralph-laurent-qr.svg';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  adPlay.addEventListener('click', toggleAd);
+  ad.addEventListener('click', toggleAd);
+  ad.addEventListener('play', () => { hero.pause(); $('advert-note').textContent = ''; syncAd(); });
+  ad.addEventListener('pause', syncAd);
+  ad.addEventListener('ended', syncAd);
+  ad.addEventListener('error', () => {
+    $('advert-note').textContent = 'La publicité est momentanément indisponible.';
   });
-  $('print').addEventListener('click', () => {
-    if (!ready) generate();
-    if (ready) window.print();
-  });
+  syncAd();
 })();
